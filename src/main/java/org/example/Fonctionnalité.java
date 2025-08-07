@@ -8,9 +8,16 @@ public class Fonctionnalité {
     public void addPub(Publication p) {
         publications.add(p);
     }
-    public List<Publication> getUsersWithAccess() {
+    public List<Publication> filtrePub() {
         return publications.stream()
-                .filter(p -> p instanceof Groupe && ((Groupe) p).appartenir())
+                .filter(p -> p != null && ((Groupe) p).appartenir())
                 .collect(Collectors.toList());
     }
+    public List<Publication> sommePub() {
+        return publications.stream()
+                .filter(p -> p != null && ((Groupe) p).appartenir())
+                .map(p -> (Publication) publications)
+                .collect(Collectors.toList());
+    }
+
 }
